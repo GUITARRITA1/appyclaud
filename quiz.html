@@ -286,7 +286,9 @@
     console.error('Error al guardar:', error);
     alert('❌ Error al guardar el resultado: ' + (error.message || error));
 }
-        inicializar();
+}   // ← cierra enviarQuiz()
+
+inicializar();
     </script>
 </body>
 </html>
