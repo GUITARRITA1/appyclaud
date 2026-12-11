@@ -148,7 +148,7 @@
             }
 
             // Verificar si ya realizó el quiz
-            const campoQuiz = `quiz${numeroQuiz}`;
+            const campoQuiz = `q${numeroQuiz}`;
             const { data } = await supabaseClient
                 .from(datosAlumno.tabla)
                 .select(campoQuiz)
