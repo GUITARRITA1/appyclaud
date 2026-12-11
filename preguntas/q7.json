@@ -98,7 +98,7 @@
             },
             {
                 "pregunta": "20. En la Ley de Radiación siempre hay un Delta de temperatura entre los rayos y la superficie que los recibe elevados cada uno a la Cuarta (Tc^4-Tf^4):",
-                "opciones": ["Se usa Kelvin", "Siempre el mas caliente menos el mas frio", "Siempre da Positivo", "Ninguna de las anteriores"],
+                "opciones": ["Se usa Kelvin", "Siempre el mas caliente menos el mas frio", "Siempre da Positivo", "Todas las anteriores"],
                 "correcta": 3
             }
         ]
