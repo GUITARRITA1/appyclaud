@@ -80,8 +80,8 @@
                 "correcta": 3
             },
              {
-                "pregunta": "17. La constante de Stefan-Boltzman debe implicar que la Potencia resulte en Joules por tiempo (Watts) por lo que debe simplificarse con el área y temperatura.
-                                   Cuales son sus unidades derivadas?
+                "pregunta": "17. La constante de Stefan-Boltzman debe implicar que la Potencia resulte en Joules por tiempo (Watts) por lo que debe simplificarse con el área y temperatura.,
+                                   Cuales son sus unidades derivadas?,
                                    Justifique en papel las unidades multiplicadas y simplificadas que llegan a esa unidad:",
                 "opciones": ["W", "W/(m2.k4)", "J/hs", "Ninguna"],
                 "correcta": 1
