@@ -210,62 +210,82 @@
 
             if (!confirm(`¿Seguro que querés enviar? Solo se permite una entrega.`)) return;
 
-            try {
+            
                 // ============================================
                 // GUARDAR SOLO EN LA TABLA DEL AULA
                 // ============================================
-                const campoQuiz = `quiz${numeroQuiz}`;
+            try {
+    const campoQuiz = `q${numeroQuiz}`;
 
-                const { data: alumnoExistente } = await supabaseClient
-                    .from(datosAlumno.tabla)
-                    .select('dni')
-                    .eq('dni', datosAlumno.dni)
-                    .maybeSingle();
+    const { data: alumnoExistente, error: errSel } = await supabaseClient
+        .from(datosAlumno.tabla)
+        .select('dni')
+        .eq('dni', datosAlumno.dni)
+        .maybeSingle();
 
-                if (alumnoExistente) {
-                    // Alumno existe: actualizar
-                    const { error: errorUpdate } = await supabaseClient
-                        .from(datosAlumno.tabla)
-                        .update({
-                            [campoQuiz]: nota,
-                            apellido_nombre: datosAlumno.apellido_nombre
-                        })
-                        .eq('dni', datosAlumno.dni);
-                    if (errorUpdate) console.error('Error al actualizar:', errorUpdate);
-                } else {
-                    // Alumno nuevo: insertar
-                    const { error: errorInsert } = await supabaseClient
-                        .from(datosAlumno.tabla)
-                        .insert({
-                            apellido_nombre: datosAlumno.apellido_nombre,
-                            dni: datosAlumno.dni,
-                            escuela: datosAlumno.escuela,
-                            año: datosAlumno.año,
-                            curso: datosAlumno.curso,
-                            [campoQuiz]: nota
-                        });
-                    if (errorInsert) console.error('Error al insertar:', errorInsert);
-                }
+    if (errSel) {
+        console.error('Error al verificar alumno:', errSel);
+        const rd = document.getElementById('resultadoQuiz');
+        rd.style.display = 'block';
+        rd.className = 'resultado resultado-error';
+        rd.innerHTML = `<h3>❌ Error al verificar</h3>
+                        <p><strong>${errSel.code}</strong>: ${errSel.message}</p>`;
+        return;
+    }
 
-                // Mostrar resultado
-                yaRealizo = true;
-                const resultadoDiv = document.getElementById('resultadoQuiz');
-                resultadoDiv.style.display = 'block';
-                resultadoDiv.className = nota >= 7 ? 'resultado resultado-exito' : 'resultado resultado-error';
-                resultadoDiv.innerHTML = `
-                    <h3>${nota >= 7 ? '✅ ¡Quiz completado!' : '❌ Quiz completado'}</h3>
-                    <p>Tu calificación: <strong>${nota}/10</strong></p>
-                    <p>${nota >= 7 ? '🎉 ¡Aprobado!' : '📚 No alcanzaste el 7.'}</p>
-                    <a class="volver" href="quizes.html">← Volver a Quizzes</a>
-                `;
-                document.querySelector('.btn-enviar').style.display = 'none';
+    let errorGuardado = null;
 
-            } catch (error) {
-                console.error('Error al guardar:', error);
-                alert('❌ Error al guardar el resultado.');
-            }
-        }
+    if (alumnoExistente) {
+        const { error } = await supabaseClient
+            .from(datosAlumno.tabla)
+            .update({
+                [campoQuiz]: nota,
+                apellido_nombre: datosAlumno.apellido_nombre
+            })
+            .eq('dni', datosAlumno.dni);
+        errorGuardado = error;
+    } else {
+        const { error } = await supabaseClient
+            .from(datosAlumno.tabla)
+            .insert({
+                apellido_nombre: datosAlumno.apellido_nombre,
+                dni: datosAlumno.dni,
+                escuela: datosAlumno.escuela,
+                año: datosAlumno.año,
+                curso: datosAlumno.curso,
+                [campoQuiz]: nota
+            });
+        errorGuardado = error;
+    }
 
+    if (errorGuardado) {
+        console.error('Error al guardar:', errorGuardado);
+        const rd = document.getElementById('resultadoQuiz');
+        rd.style.display = 'block';
+        rd.className = 'resultado resultado-error';
+        rd.innerHTML = `<h3>❌ No se pudo guardar</h3>
+                        <p><strong>${errorGuardado.code}</strong>: ${errorGuardado.message}</p>
+                        <p>${errorGuardado.details || ''}</p>`;
+        return;   // ← NO mostrar "completado"
+    }
+
+    // Recién acá, éxito real
+    yaRealizo = true;
+    const resultadoDiv = document.getElementById('resultadoQuiz');
+    resultadoDiv.style.display = 'block';
+    resultadoDiv.className = nota >= 7 ? 'resultado resultado-exito' : 'resultado resultado-error';
+    resultadoDiv.innerHTML = `
+        <h3>${nota >= 7 ? '✅ ¡Quiz completado!' : '❌ Quiz completado'}</h3>
+        <p>Tu calificación: <strong>${nota}/10</strong></p>
+        <p>${nota >= 7 ? '🎉 ¡Aprobado!' : '📚 No alcanzaste el 7.'}</p>
+        <a class="volver" href="quizes.html">← Volver a Quizzes</a>
+    `;
+    document.querySelector('.btn-enviar').style.display = 'none';
+
+} catch (error) {
+    console.error('Error al guardar:', error);
+    alert('❌ Error al guardar el resultado: ' + (error.message || error));
+}
         inicializar();
     </script>
 </body>
