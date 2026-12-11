@@ -1,0 +1,104 @@
+[
+                        {
+                "pregunta": "1. Cual es una forma de intercambio de Energía?:",
+                "opciones": ["Trabajo", "Calor", "Conducción", "Todas"],
+                "correcta": 3
+            },
+            {
+                "pregunta": "2. La Energía Interna contiene:",
+                "opciones": ["Química", "Elástica", "E. Cinética y E. Potencial", "Convección"],
+                "correcta": 2
+            },
+            {
+                "pregunta": "3. Galileo Galilei inventó:,
+                "opciones": ["el grado de calor", "frasco de cuello fino", "Termómetro", "Termoscopio"],
+                "correcta": 3
+            },
+            {
+                "pregunta": "4. Es una medida la E.Cinética promedio del movimiento interno de las particulas:",
+                "opciones": ["Temperatura ", "Velocidad", "Movimiento", "Calor"],
+                "correcta": 0
+            },
+            {
+                "pregunta": "5. Estado en el que se tiene la mínima Energía Cinética posible:",
+                "opciones": ["0 m/s", "0 km/hs", "Cero absoluto", "0°C+273"],
+                "correcta": 2
+            },
+            {
+                "pregunta": "6. Un cuerpo caliente dede de manera Natural o Espontánea su Calor siempre del cuerpo mas frío al mas caliente:",
+                "opciones": ["Verdadero", "Falso", "Indistinto", "Todas las anteriores"],
+                "correcta": 1
+            },
+            {
+                "pregunta": "7. Cantidad de Energía que debe intercambiar 1g de sustancia para elevar su temperatura en 1°C o 1K:",
+                "opciones": ["Calorías", "Delta de temperatura", "Calor específico", "Radiación"],
+                "correcta": 2
+            },
+            {
+                "pregunta": "8. Unidades del Calor específico Q = Ce.m.(Tc-Tf):",
+                "opciones": ["kcal.kg.J", "N.m", "J", "J/(g.°C)"],
+                "correcta": 1 
+            },
+            {
+                "pregunta": "9. Intercambrio de Energía que Se realiza por medio del contacto entre 2 cuerpos sólidos:",
+                "opciones": ["Conducción", "Contacto", "k.A.dT/d", "Q/dT"],
+                "correcta": 0
+            },
+            {
+                "pregunta": "10. Es el Delta de Temperatura entre 2 sistemas:",
+                "opciones": ["Tk-Th", "Salto Térmico", "T1-T2", "tf-t0"],
+                "correcta": 3
+            },
+            {
+                "pregunta": "11. Ley de Fourier:",
+                "opciones": ["k.A.dT/d", "h.A.dT/d", "Q/dT", "Ninguna de las anteriores"],
+                "correcta": 3
+            },
+           {
+                "pregunta": "12. Intercambrio de Energía que Se realiza por medio del contacto entre 1 cuerpos y 1 fluido:",
+                "opciones": ["Impulsión", "Flujo", "FluidoCinética", "Convección"],
+                "correcta": 3
+            },
+            {
+                "pregunta": "13. Capa fina de fluido que actúa como aislante por su viscosidad y retarda el intercambio:",
+                "opciones": ["Deslizante", "Fluídica", "Límite", "Viscosa"],
+                "correcta": 2
+            },
+            {
+                "pregunta": "14. Se aplica la Ley de Newton solo si:",
+                "opciones": ["hay Conducción", "dT no es muy grande", "hay gravitación", "Ninguna de las anteriores"],
+                "correcta": 0
+            },
+            {
+                "pregunta": "15. Intercambio que Se produce entre un fluido y un Sólido:",
+                "opciones": ["Viscosidad", "Convección", "Coeficiente de fluidez", "Todas las anteriores"],
+                "correcta": 1
+            },
+            {
+                "pregunta": "16. Q/dT",
+                "opciones": ["Calor/Delta de Tiempo", "Energia en función del tiempo", "Potencia de Intercambio de calor", "Todos los anteriores"],
+                "correcta": 3
+            },
+             {
+                "pregunta": "17. La constante de Stefan-Boltzman debe implicar que la Potencia resulte en Joules por tiempo (Watts) por lo que debe simplificarse con el área y temperatura.
+                                   Cuales son sus unidades derivadas?
+                                   Justifique en papel las unidades multiplicadas y simplificadas que llegan a esa unidad:",
+                "opciones": ["W", "W/(m2.k4)", "J/hs", "Ninguna"],
+                "correcta": 1
+            },
+            {
+                "pregunta": "18. El Efecto invernadero es el calentamiento del planeta por gases:",
+                "opciones": ["Verdadero", "Falso", "Indistinto", "Todas las anteriores"],
+                "correcta": 2
+            },
+            {
+                "pregunta": "19. Los gases de invernadero generan una capa que reemite y absorben radiaciónes que al absorber el suelo este se caliena: ",
+                "opciones": ["Verdadero", "Falso", "Indistinto", "Todas las anteriores"],
+                "correcta": 0
+            },
+            {
+                "pregunta": "20. En la Ley de Radiación siempre hay un Delta de temperatura entre los rayos y la superficie que los recibe elevados cada uno a la Cuarta (Tc^4-Tf^4):",
+                "opciones": ["Se usa Kelvin", "Siempre el mas caliente menos el mas frio", "Siempre da Positivo", "Ninguna de las anteriores"],
+                "correcta": 3
+            }
+        ]
